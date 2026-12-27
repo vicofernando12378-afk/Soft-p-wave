@@ -345,11 +345,13 @@ export function buildAdminAlertEmail({ codigo, fechaOficialLima, data, uploadSes
     `;
   }
 
+  const etiquetaTipo = data.tipoReclamo === 'Queja' ? 'Nueva Queja' : 'Nuevo Reclamo';
+
   return {
     from: PROVEEDOR.fromHeader,
     to: PROVEEDOR.adminEmail,
     replyTo: data.email,
-    subject: `[SofT(P)Wave] Nueva ${data.tipoReclamo} ${codigo} — ${data.nombre} ${data.apellido}`,
+    subject: `[SofT(P)Wave] ${etiquetaTipo} ${codigo} — ${data.nombre} ${data.apellido}`,
     html: `
       <div style="font-family: Arial, Helvetica, sans-serif; max-width: 680px; margin: 0 auto; padding: 22px; background: #0F172A; color: #E2E8F0; border-radius: 12px;">
         <h2 style="margin: 0 0 12px 0; color: #00D2FF;">Alerta Interna — Nueva Hoja de Reclamación (${escapeHtml(codigo)})</h2>

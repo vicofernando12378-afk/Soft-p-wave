@@ -132,7 +132,7 @@ test('1. Registro válido genera correlativo SPW-2026-000001 / 000002, envía 2 
 
   const r2 = await processReclamacion({
     db,
-    body: makeValidBody({ email: 'otro@ejemplo.pe' }),
+    body: makeValidBody({ email: 'otro@ejemplo.pe', tipoReclamo: 'Queja' }),
     clientIp: '190.119.10.2',
     nowDate: now,
     serverTimestampFn: fakeTs,
@@ -160,8 +160,8 @@ test('1. Registro válido genera correlativo SPW-2026-000001 / 000002, envía 2 
   assert.equal(rec1.correo_estado.consumidor, 'sent');
   assert.equal(rec1.correo_estado.admin, 'sent');
 
-  // Verifica 2 correos enviados directo por nodemailer para r1
-  const [consumerMail, adminMail] = sentEmails;
+  // Verifica 2 correos enviados directo por nodemailer para r1 y asunto de género para r1 (Reclamo) y r2 (Queja)
+  const [consumerMail, adminMail, , adminMailQueja] = sentEmails;
   assert.equal(consumerMail.to, 'cliente@ejemplo.pe');
   assert.equal(consumerMail.replyTo, 'victorchavezd@gmail.com');
   assert.match(consumerMail.from, /victorchavezd@gmail\.com/);
@@ -169,6 +169,8 @@ test('1. Registro válido genera correlativo SPW-2026-000001 / 000002, envía 2 
   assert.match(consumerMail.html, /15 días hábiles improrrogables/);
 
   assert.equal(adminMail.to, 'victorchavezd@gmail.com');
+  assert.equal(adminMail.subject, '[SofT(P)Wave] Nuevo Reclamo SPW-2026-000001 — Carlos Mendoza Quispe');
+  assert.equal(adminMailQueja.subject, '[SofT(P)Wave] Nueva Queja SPW-2026-000002 — Carlos Mendoza Quispe');
   assert.match(adminMail.html, /spw\/evidencias\/550e8400/);
   assert.match(adminMail.html, /console\.firebase\.google\.com\/project\/missypoweb/);
   assert.doesNotMatch(adminMail.html, /firebasestorage\.googleapis\.com/);
