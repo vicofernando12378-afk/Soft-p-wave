@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Libro de Reclamaciones Virtual | SofT(P)Wave — INDECOPI (Perú)</title>
+  <meta name="description" content="Libro de Reclamaciones Virtual de Victor Chavez — SofT(P)Wave (RUC 10294168830, Cercado, Arequipa, Perú), conforme a la Ley N° 29571, D.S. N° 011-2011-PCM y D.S. N° 101-2022-PCM.">
+  <link rel="canonical" href="https://soft-p-wave.web.app/libro-de-reclamaciones/">
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+
+  <!-- Phosphor Icons -->
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/style.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    .lr-hero {
+      padding: 152px 0 56px 0;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .lr-hero-sweep {
+      position: absolute;
+      top: -25%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 640px;
+      height: 640px;
+      background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.75;
+    }
+
+    .lr-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .lr-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .lr-breadcrumb a:hover { color: var(--accent-cian); }
+
+    .lr-title {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.1;
+      margin: 10px 0 16px 0;
+    }
+
+    .lr-lead {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .lr-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .lr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .lr-pill--accent {
+      border-color: var(--border-cian);
+      color: var(--accent-cian);
+      background: var(--accent-dim);
+    }
+
+    .lr-layout {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 0 110px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lr-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 32px 34px;
+      margin-bottom: 24px;
+    }
+
+    .lr-card--highlight {
+      border-color: var(--border-cian);
+      box-shadow: 0 0 28px rgba(0, 210, 255, 0.06);
+    }
+
+    .lr-provider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px 24px;
+      margin-top: 16px;
+      font-size: 0.94rem;
+      color: #D0D8E0;
+    }
+
+    .lr-provider-item strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .lr-section-title {
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .lr-section-title i {
+      color: var(--accent-cian);
+      font-size: 1.3rem;
+    }
+
+    .lr-block {
+      margin-bottom: 34px;
+    }
+
+    .lr-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .lr-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .lr-span-2 { grid-column: span 2; }
+    .lr-span-3 { grid-column: span 3; }
+
+    .lr-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .lr-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+    }
+
+    .lr-input,
+    .lr-select,
+    .lr-textarea {
+      width: 100%;
+      background: rgba(11, 11, 15, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lr-input:focus,
+    .lr-select:focus,
+    .lr-textarea:focus {
+      outline: none;
+      border-color: var(--accent-cian);
+      box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.12);
+    }
+
+    .lr-select:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .lr-doc-row {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 10px;
+    }
+
+    .lr-radio-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lr-radio-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(11, 11, 15, 0.72);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .lr-radio-card:has(input:checked) {
+      border-color: var(--accent-cian);
+      background: rgba(0, 210, 255, 0.06);
+    }
+
+    .lr-radio-card input {
+      margin-top: 4px;
+      accent-color: var(--accent-cian);
+    }
+
+    .lr-radio-card strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .lr-radio-card span {
+      display: block;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .lr-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #D0D8E0;
+    }
+
+    .lr-check-row input {
+      margin-top: 4px;
+      accent-color: var(--accent-cian);
+      flex-shrink: 0;
+    }
+
+    .lr-apoderado-box {
+      display: none;
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(0, 210, 255, 0.04);
+      border: 1px dashed var(--border-cian);
+    }
+
+    .lr-upload-box {
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(11, 11, 15, 0.65);
+      border: 1px dashed var(--border-subtle);
+    }
+
+    .lr-upload-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .lr-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-cian);
+      background: var(--accent-dim);
+      color: var(--accent-cian);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .lr-upload-btn:hover {
+      background: rgba(0, 210, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .lr-file-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .lr-file-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .lr-file-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lr-file-thumb {
+      width: 38px;
+      height: 38px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .lr-file-pdf-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.16);
+      color: #FCA5A5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lr-file-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .lr-file-name {
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lr-file-size {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .lr-file-remove {
+      background: rgba(239, 68, 68, 0.18);
+      color: #FCA5A5;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .lr-hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .lr-error {
+      display: none;
+      margin: 18px 0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #FECACA;
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+
+    .lr-callout {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(0, 210, 255, 0.06);
+      border-left: 3px solid var(--accent-cian);
+      color: #E2E8F0;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin-top: 18px;
+    }
+
+    .lr-actions-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+    }
+
+    .lr-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .lr-btn-secondary:hover {
+      border-color: var(--border-cian);
+      background: rgba(0, 210, 255, 0.08);
+    }
+
+    .lr-success {
+      display: none;
+    }
+
+    .lr-ticket-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: rgba(0, 210, 255, 0.07);
+      border: 1px solid var(--border-cian);
+      margin: 22px 0;
+    }
+
+    .lr-ticket-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent-cian);
+      letter-spacing: 0.04em;
+    }
+
+    .lr-receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      font-size: 0.92rem;
+    }
+
+    .lr-receipt-table th,
+    .lr-receipt-table td {
+      text-align: left;
+      padding: 11px 14px;
+      border: 1px solid var(--border-subtle);
+      vertical-align: top;
+      color: #D0D8E0;
+    }
+
+    .lr-receipt-table th {
+      width: 30%;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.03);
+      font-weight: 600;
+    }
+
+    .lr-provider-response-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border: 1px dashed var(--border-subtle);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .lr-inline-link {
+      color: var(--accent-cian);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 768px) {
+      .lr-hero { padding: 120px 0 42px 0; }
+      .lr-card { padding: 24px 18px; }
+      .lr-grid-2, .lr-grid-3, .lr-radio-cards { grid-template-columns: 1fr; }
+      .lr-span-2, .lr-span-3 { grid-column: auto; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      .bg-noise, .navbar-wrapper, .mobile-menu, .main-footer, .whatsapp-float,
+      .lr-hero-sweep, .lr-breadcrumb, .no-print { display: none !important; }
+      .lr-hero { padding: 12px 0 !important; border-bottom: 2px solid #111827 !important; }
+      .lr-layout { padding: 16px 0 !important; }
+      .lr-card, .lr-ticket-banner {
+        background: #ffffff !important;
+        border: 1px solid #9ca3af !important;
+        box-shadow: none !important;
+        color: #111827 !important;
+      }
+      .lr-title, .lr-section-title, .lr-ticket-code,
+      .lr-receipt-table th, .lr-receipt-table td, .lr-provider-item, .lr-provider-item strong {
+        color: #111827 !important;
+      }
+      .lr-receipt-table th, .lr-receipt-table td { border: 1px solid #9ca3af !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <header class="navbar-wrapper" id="main-header">
+    <nav class="navbar" id="main-nav">
+      <a href="/" class="brand-logo" id="logo" aria-label="SofT(P)Wave Home">
+        <img src="/assets/logo-banner.jpg" alt="SofT(P)Wave" class="nav-logo-img">
+      </a>
+      <div class="nav-links-container">
+        <a href="/#pilares" class="nav-link">Soluciones de Negocio</a>
+        <a href="/#manifesto" class="nav-link">El Manifiesto</a>
+        <a href="/#ai-labs" class="nav-link">AI Labs</a>
+        <a href="/blog/index.html" class="nav-link">Blog</a>
+        <a href="/#contact" class="nav-cta" id="nav-cta-btn">
+          SOLICITAR AUDITORÍA CON IA
+          <span class="nav-cta-icon" aria-hidden="true">
+            <i class="ph-light ph-arrow-up-right"></i>
+          </span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-links">
+      <a href="/#pilares" class="mobile-link">Soluciones de Negocio</a>
+      <a href="/#manifesto" class="mobile-link">El Manifiesto</a>
+      <a href="/#ai-labs" class="mobile-link">AI Labs</a>
+      <a href="/blog/index.html" class="mobile-link">Blog</a>
+      <a href="/privacidad/" class="mobile-link">Política de Privacidad</a>
+      <a href="/terminos/" class="mobile-link">Términos y Condiciones</a>
+      <a href="/libro-de-reclamaciones/" class="mobile-link">Libro de Reclamaciones</a>
+      <a href="/#contact" class="mobile-link mobile-cta">SOLICITAR AUDITORÍA CON IA</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="lr-hero">
+      <div class="lr-hero-sweep" aria-hidden="true"></div>
+      <div class="container">
+        <div class="lr-hero-content">
+          <div class="lr-breadcrumb">
+            <a href="/">Inicio</a>
+            <span>/</span>
+            <span>Libro de Reclamaciones Virtual</span>
+          </div>
+          <span class="section-eyebrow">CÓDIGO DE PROTECCIÓN Y DEFENSA DEL CONSUMIDOR — PERÚ</span>
+          <h1 class="lr-title">Libro de Reclamaciones Virtual</h1>
+          <p class="lr-lead">
+            Conforme a la <strong>Ley N° 29571</strong>, el <strong>D.S. N° 011-2011-PCM</strong> y su modificatoria <strong>D.S. N° 101-2022-PCM (Ley N° 31435)</strong>, ponemos a tu disposición nuestra Hoja de Reclamación Virtual. Recibirás un código correlativo oficial y constancia inmediata en tu correo electrónico.
+          </p>
+          <div class="lr-meta-bar">
+            <span class="lr-pill lr-pill--accent"><i class="ph-light ph-clock"></i> Plazo de respuesta: 15 días hábiles improrrogables</span>
+            <span class="lr-pill"><i class="ph-light ph-shield-check"></i> Conservación legal: 2 años</span>
+            <span class="lr-pill"><i class="ph-light ph-calendar"></i> Fecha: <span id="lr-fecha-hoy"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="lr-layout">
+
+        <!-- IDENTIFICACIÓN DEL PROVEEDOR (ANEXO I — PRELLENADO AUTOMÁTICO) -->
+        <section class="lr-card lr-card--highlight" aria-label="Identificación del Proveedor">
+          <h2 class="lr-section-title" style="margin-bottom: 10px;">
+            <i class="ph-light ph-buildings"></i> Identificación del Proveedor (Anexo I — INDECOPI)
+          </h2>
+          <div class="lr-provider-grid">
+            <div class="lr-provider-item">
+              <strong>Nombre / Razón Social</strong>
+              Victor Chavez (SofT(P)Wave — IA &amp; Soluciones Digitales)
+            </div>
+            <div class="lr-provider-item">
+              <strong>RUC</strong>
+              10294168830
+            </div>
+            <div class="lr-provider-item">
+              <strong>Dirección</strong>
+              Cercado, Arequipa, Perú
+            </div>
+            <div class="lr-provider-item">
+              <strong>Establecimiento Virtual</strong>
+              https://soft-p-wave.web.app
+            </div>
+          </div>
+        </section>
+
+        <!-- FORMULARIO OFICIAL -->
+        <section class="lr-card" id="lr-form-card">
+          <form id="reclamaciones-form" novalidate>
+
+            <!-- Campo honeypot anti-spam oculto -->
+            <div class="lr-hp-field" aria-hidden="true">
+              <label for="lr-hp-website">Sitio web (dejar vacío)</label>
+              <input type="text" id="lr-hp-website" name="website_url" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- 1. IDENTIFICACIÓN DEL CONSUMIDOR -->
+            <div class="lr-block">
+              <h2 class="lr-section-title">
+                <i class="ph-light ph-user"></i> 1. Identificación del Consumidor Reclamante
+              </h2>
+              <div class="lr-grid-2">
+                <div class="lr-field">
+                  <label for="lr-nombre" class="lr-label">Nombres *</label>
+                  <input type="text" id="lr-nombre" name="nombre" class="lr-input" required maxlength="100" autocomplete="given-name" placeholder="Ej: Juan Carlos">
+                </div>
+                <div class="lr-field">
+                  <label for="lr-apellido" class="lr-label">Apellidos *</label>
+                  <input type="text" id="lr-apellido" name="apellido" class="lr-input" required maxlength="100" autocomplete="family-name" placeholder="Ej: Quispe Ramos">
+                </div>
+                <div class="lr-field">
+                  <label for="lr-num-doc" class="lr-label">Documento de Identidad *</label>
+                  <div class="lr-doc-row">
+                    <select id="lr-tipo-doc" name="tipoDoc" class="lr-select" aria-label="Tipo de documento">
+                      <option value="DNI">DNI</option>
+                      <option value="CE">C.E.</option>
+                      <option value="RUC">RUC</option>
+                      <option value="PASAPORTE">Pasaporte</option>
+                    </select>
+                    <input type="text" id="lr-num-doc" name="numDoc" class="lr-input" required maxlength="15" placeholder="Número de documento">
+                  </div>
+                </div>
+                <div class="lr-field">
+                  <label for="lr-telefono" class="lr-label">Teléfono / Celular *</label>
+                  <input type="tel" id="lr-telefono" name="telefono" class="lr-input" required maxlength="20" autocomplete="tel" placeholder="Ej: 987654321">
+                </div>
+                <div class="lr-field lr-span-2">
+                  <label for="lr-email" class="lr-label">Correo Electrónico (donde recibirás tu constancia) *</label>
+                  <input type="email" id="lr-email" name="email" class="lr-input" required maxlength="140" autocomplete="email" placeholder="Ej: nombre@correo.com">
+                </div>
+              </div>
+
+              <!-- Menor de edad / Apoderado (Anexo I) -->
+              <div style="margin-top: 16px;">
+                <label class="lr-check-row">
+                  <input type="checkbox" id="lr-es-menor" name="esMenor">
+                  <span>El consumidor reclamante es <strong>menor de edad</strong> (completar datos del padre, madre o apoderado conforme al Anexo I del D.S. N° 011-2011-PCM).</span>
+                </label>
+                <div id="lr-apoderado-box" class="lr-grid-2 lr-apoderado-box">
+                  <div class="lr-field">
+                    <label for="lr-apoderado-nombre" class="lr-label">Nombre completo del Padre / Madre / Apoderado *</label>
+                    <input type="text" id="lr-apoderado-nombre" name="apoderadoNombre" class="lr-input" maxlength="140" placeholder="Nombres y apellidos del representante">
+                  </div>
+                  <div class="lr-field">
+                    <label for="lr-apoderado-doc" class="lr-label">DNI / C.E. del Apoderado *</label>
+                    <input type="text" id="lr-apoderado-doc" name="apoderadoDoc" class="lr-input" maxlength="20" placeholder="Número de documento">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. DOMICILIO Y UBIGEO -->
+            <div class="lr-block">
+              <h2 class="lr-section-title">
+                <i class="ph-light ph-map-pin"></i> 2. Domicilio del Consumidor
+              </h2>
+              <div class="lr-grid-3" id="lr-ubigeo-selects">
+                <div class="lr-field">
+                  <label for="lr-departamento" class="lr-label">Departamento *</label>
+                  <select id="lr-departamento" name="departamento" class="lr-select" required>
+                    <option value="">Selecciona...</option>
+                    <option value="Arequipa">Arequipa</option>
+                    <option value="Lima">Lima</option>
+                    <option value="Otro">Otro Departamento</option>
+                  </select>
+                </div>
+                <div class="lr-field">
+                  <label for="lr-provincia" class="lr-label">Provincia *</label>
+                  <select id="lr-provincia" name="provincia" class="lr-select" required disabled>
+                    <option value="">Selecciona provincia...</option>
+                  </select>
+                </div>
+                <div class="lr-field">
+                  <label for="lr-distrito" class="lr-label">Distrito *</label>
+                  <select id="lr-distrito" name="distrito" class="lr-select" required disabled>
+                    <option value="">Selecciona distrito...</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="lr-grid-3" id="lr-ubigeo-otro" style="display: none;">
+                <div class="lr-field">
+                  <label for="lr-dep-otro" class="lr-label">Departamento *</label>
+                  <input type="text" id="lr-dep-otro" class="lr-input" maxlength="80" placeholder="Ej: Cusco">
+                </div>
+                <div class="lr-field">
+                  <label for="lr-prov-otro" class="lr-label">Provincia *</label>
+                  <input type="text" id="lr-prov-otro" class="lr-input" maxlength="80" placeholder="Ej: Cusco">
+                </div>
+                <div class="lr-field">
+                  <label for="lr-dist-otro" class="lr-label">Distrito *</label>
+                  <input type="text" id="lr-dist-otro" class="lr-input" maxlength="80" placeholder="Ej: Wanchaq">
+                </div>
+              </div>
+
+              <div class="lr-field" style="margin-top: 16px;">
+                <label for="lr-domicilio" class="lr-label">Dirección / Domicilio *</label>
+                <input type="text" id="lr-domicilio" name="domicilio" class="lr-input" required maxlength="200" autocomplete="street-address" placeholder="Calle, avenida, urbanización, número o referencia">
+              </div>
+            </div>
+
+            <!-- 3. IDENTIFICACIÓN DEL BIEN CONTRATADO -->
+            <div class="lr-block">
+              <h2 class="lr-section-title">
+                <i class="ph-light ph-briefcase"></i> 3. Identificación del Bien o Servicio Contratado
+              </h2>
+              <div class="lr-radio-cards" style="margin-bottom: 18px;">
+                <label class="lr-radio-card">
+                  <input type="radio" name="tipoBien" value="Servicio" checked>
+                  <div>
+                    <strong>Servicio</strong>
+                    <span>Recuperación de datos, desarrollo de software, video empresarial, Growth/GEO u otro servicio digital.</span>
+                  </div>
+                </label>
+                <label class="lr-radio-card">
+                  <input type="radio" name="tipoBien" value="Producto">
+                  <div>
+                    <strong>Producto</strong>
+                    <span>Bien digital, licencia, soporte físico de entrega u otro producto adquirido.</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="lr-grid-2">
+                <div class="lr-field">
+                  <label for="lr-categoria" class="lr-label">Línea de Servicio (Opcional)</label>
+                  <select id="lr-categoria" name="categoria" class="lr-select">
+                    <option value="">Seleccionar categoría...</option>
+                    <option value="Recuperación de Datos (SSD / HDD / SD / USB)">Recuperación de Datos (SSD / HDD / SD / USB)</option>
+                    <option value="Desarrollo de Software / WebApp / ERP">Desarrollo de Software / WebApp / ERP</option>
+                    <option value="Producción de Videos Empresariales">Producción de Videos Empresariales</option>
+                    <option value="Growth Marketing & GEO">Growth Marketing &amp; GEO</option>
+                    <option value="Otro servicio o producto">Otro servicio o producto</option>
+                  </select>
+                </div>
+                <div class="lr-field">
+                  <label for="lr-monto" class="lr-label">Monto Reclamado (S/) *</label>
+                  <input type="number" id="lr-monto" name="montoReclamado" class="lr-input" required min="0" step="0.01" placeholder="0.00">
+                </div>
+                <div class="lr-field lr-span-2">
+                  <label for="lr-descripcion-bien" class="lr-label">Descripción del Servicio o Producto *</label>
+                  <textarea id="lr-descripcion-bien" name="descripcionBien" class="lr-textarea" rows="3" required minlength="10" maxlength="500" placeholder="Indica el servicio o producto contratado, fecha aproximada, modelo del dispositivo o número de orden/cotización..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. DETALLE DE LA RECLAMACIÓN Y PEDIDO -->
+            <div class="lr-block">
+              <h2 class="lr-section-title">
+                <i class="ph-light ph-chat-text"></i> 4. Detalle de la Reclamación y Pedido del Consumidor
+              </h2>
+              <div class="lr-radio-cards" style="margin-bottom: 18px;">
+                <label class="lr-radio-card">
+                  <input type="radio" name="tipoReclamo" value="Reclamo" checked>
+                  <div>
+                    <strong>Reclamo</strong>
+                    <span>Disconformidad relacionada directamente con los productos o servicios adquiridos.</span>
+                  </div>
+                </label>
+                <label class="lr-radio-card">
+                  <input type="radio" name="tipoReclamo" value="Queja">
+                  <div>
+                    <strong>Queja</strong>
+                    <span>Disconformidad no relacionada a los productos o servicios; o malestar o descontento respecto a la atención al público.</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="lr-field" style="margin-bottom: 16px;">
+                <label for="lr-detalle" class="lr-label">Detalle del Reclamo o Queja *</label>
+                <textarea id="lr-detalle" name="detalleReclamo" class="lr-textarea" rows="4" required minlength="15" maxlength="1500" placeholder="Describe con claridad los hechos ocurridos, fechas y cualquier antecedente relevante..."></textarea>
+              </div>
+
+              <div class="lr-field">
+                <label for="lr-pedido" class="lr-label">Pedido Concreto del Consumidor *</label>
+                <textarea id="lr-pedido" name="pedidoConsumidor" class="lr-textarea" rows="3" required minlength="5" maxlength="500" placeholder="Especifica qué solución, revisión, corrección o reembolso solicitas..."></textarea>
+              </div>
+            </div>
+
+            <!-- 5. EVIDENCIAS OPCIONALES -->
+            <div class="lr-block">
+              <h2 class="lr-section-title">
+                <i class="ph-light ph-paperclip"></i> 5. Evidencias Adjuntas (Opcional)
+              </h2>
+              <div class="lr-upload-box">
+                <div class="lr-upload-header">
+                  <div>
+                    <strong style="color: var(--text-primary); font-size: 0.94rem;">Adjunta comprobantes, capturas o fotos</strong>
+                    <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 4px;">
+                      Máximo <strong>5 archivos</strong> (hasta <strong>5 MB</strong> cada uno). Solo imágenes o documentos <strong>PDF</strong>. Resguardados con acceso estrictamente privado.
+                    </p>
+                  </div>
+                  <label class="lr-upload-btn">
+                    <i class="ph-light ph-upload-simple"></i> Seleccionar archivos
+                    <input type="file" id="lr-evidencias" accept="image/*,application/pdf" multiple style="display: none;">
+                  </label>
+                </div>
+                <div id="lr-evidencias-list" class="lr-file-list"></div>
+              </div>
+            </div>
+
+            <!-- DECLARACIÓN Y AVISO LEGAL INDECOPI -->
+            <label class="lr-check-row">
+              <input type="checkbox" id="lr-autorizo" name="autorizoNotif" required>
+              <span>
+                Declaro ser el titular (o representante autorizado) del presente reclamo o queja y autorizo a <strong>Victor Chavez / SofT(P)Wave</strong> a tratar mis datos personales únicamente para gestionar y notificar la respuesta a esta hoja de reclamación mediante correo electrónico, conforme a nuestra <a href="/privacidad/" class="lr-inline-link" target="_blank">Política de Privacidad</a> (Ley N° 29733 y D.S. N° 016-2024-JUS).
+              </span>
+            </label>
+
+            <div class="lr-callout">
+              <strong>Aviso legal obligatorio (D.S. N° 011-2011-PCM y D.S. N° 101-2022-PCM):</strong> La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el <strong>INDECOPI</strong>. El proveedor deberá dar respuesta al reclamo o queja en un plazo no mayor a <strong>quince (15) días hábiles improrrogables</strong>.
+            </div>
+
+            <div id="lr-error" class="lr-error" role="alert"></div>
+
+            <div class="lr-actions-row">
+              <button type="submit" id="lr-submit-btn" class="btn-submit" style="margin-top: 0;">
+                ENVIAR HOJA DE RECLAMACIÓN
+                <span class="btn-pill-icon" aria-hidden="true">
+                  <i class="ph-light ph-paper-plane-tilt"></i>
+                </span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- CONSTANCIA OFICIAL (VISIBLE AL REGISTRAR + OPTIMIZADA PARA IMPRIMIR/PDF) -->
+        <section class="lr-card lr-card--highlight lr-success" id="lr-success" aria-live="polite">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+            <i class="ph-light ph-check-circle" style="font-size: 2.2rem; color: var(--accent-cian);"></i>
+            <div>
+              <h2 style="font-size: 1.5rem; color: var(--text-primary); margin: 0;">Hoja de Reclamación Registrada</h2>
+              <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 4px;">
+                Se ha generado tu constancia oficial y enviado copia al correo <strong id="lr-res-email" style="color: var(--text-primary);"></strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="lr-ticket-banner">
+            <div>
+              <span style="display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);">Código Correlativo Oficial</span>
+              <span id="lr-ticket-code" class="lr-ticket-code">SPW-2026-000001</span>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;" class="no-print">
+              <button type="button" id="lr-copy-btn" class="lr-btn-secondary">
+                <i class="ph-light ph-copy"></i> Copiar código
+              </button>
+              <button type="button" id="lr-print-btn" class="lr-btn-secondary">
+                <i class="ph-light ph-printer"></i> Imprimir / Guardar PDF
+              </button>
+            </div>
+          </div>
+
+          <table class="lr-receipt-table">
+            <tbody>
+              <tr><th>Hoja de Reclamación N°</th><td id="lr-res-codigo"></td></tr>
+              <tr><th>Fecha y Hora Oficial (Perú)</th><td id="lr-res-fecha"></td></tr>
+              <tr><th>Proveedor</th><td>Victor Chavez (SofT(P)Wave — IA &amp; Soluciones Digitales) · RUC: 10294168830 · Cercado, Arequipa, Perú</td></tr>
+              <tr><th>Consumidor</th><td id="lr-res-consumidor"></td></tr>
+              <tr><th>Documento</th><td id="lr-res-doc"></td></tr>
+              <tr id="lr-res-apoderado-row" style="display: none;"><th>Padre / Madre / Apoderado</th><td id="lr-res-apoderado"></td></tr>
+              <tr><th>Teléfono</th><td id="lr-res-telefono"></td></tr>
+              <tr><th>Domicilio</th><td id="lr-res-direccion"></td></tr>
+              <tr><th>Bien Contratado</th><td id="lr-res-bien"></td></tr>
+              <tr><th>Monto Reclamado</th><td id="lr-res-monto"></td></tr>
+              <tr><th>Descripción del Bien/Servicio</th><td id="lr-res-desc-bien"></td></tr>
+              <tr><th>Tipo de Reclamación</th><td id="lr-res-tipo"></td></tr>
+              <tr><th>Detalle</th><td id="lr-res-detalle"></td></tr>
+              <tr><th>Pedido del Consumidor</th><td id="lr-res-pedido"></td></tr>
+              <tr><th>Evidencias</th><td id="lr-res-evidencias"></td></tr>
+            </tbody>
+          </table>
+
+          <div class="lr-provider-response-box">
+            <strong style="display: block; color: var(--text-primary); margin-bottom: 6px;">Observaciones y acciones adoptadas por el proveedor (Anexo I):</strong>
+            Pendiente de evaluación y respuesta formal. Conforme al D.S. N° 101-2022-PCM (Ley N° 31435), recibirás nuestra respuesta por escrito en un plazo máximo de <strong>15 días hábiles improrrogables</strong>.
+          </div>
+
+          <div class="lr-actions-row no-print">
+            <a id="lr-wa-btn" href="https://wa.me/51913249330" target="_blank" rel="noopener noreferrer" class="lr-btn-secondary">
+              <i class="ph-light ph-whatsapp-logo"></i> Consultar por WhatsApp
+            </a>
+            <a href="/" class="lr-btn-secondary">
+              <i class="ph-light ph-house"></i> Volver al Inicio
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ FOOTER CORPORATIVO ═══ -->
+  <footer class="main-footer" id="footer" aria-label="Footer corporativo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-tagline">Tecnología de punta.<br>Resultados en la cresta.</p>
+        </div>
+        <div class="footer-links-col">
+          <span class="footer-col-title">Servicios</span>
+          <a href="/#pilares" class="footer-link">Growth Marketing &amp; GEO</a>
+          <a href="/#pilares" class="footer-link">E-commerce Global</a>
+          <a href="/#pilares" class="footer-link">ERPs de Nicho</a>
+          <a href="/#ai-labs" class="footer-link">AI Labs</a>
+        </div>
+        <div class="footer-links-col">
+          <span class="footer-col-title">Agencia</span>
+          <a href="/#manifesto" class="footer-link">Manifiesto</a>
+          <a href="/blog/index.html" class="footer-link">Blog</a>
+          <a href="/#contact" class="footer-link">CONTÁCTANOS</a>
+        </div>
+      </div>
+
+      <div class="footer-badge-wrap">
+        <div class="footer-badge-glow" aria-hidden="true"></div>
+        <div class="footer-badge-outer">
+          <div class="footer-badge-inner">
+            <img src="/assets/logo-badge.jpg" alt="Sello de Certificación Premium SofT(P)Wave" class="footer-badge-img" id="footer-badge">
+          </div>
+        </div>
+        <div class="footer-badge-shimmer" aria-hidden="true"></div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 SofT(P)Wave · Victor Chavez (RUC 10294168830 · Cercado, Arequipa, Perú). Todos los derechos reservados.</span>
+        <div class="footer-legal">
+          <a href="/privacidad/" class="footer-legal-link">Política de Privacidad (Ley N° 29733 · ANPD)</a>
+          <a href="/terminos/" class="footer-legal-link">Términos &amp; Condiciones</a>
+          <a href="/libro-de-reclamaciones/" class="footer-legal-link">Libro de Reclamaciones</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/51913249330" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <i class="ph-light ph-whatsapp-logo whatsapp-icon"></i>
+    <span class="whatsapp-text">WhatsApp</span>
+  </a>
+
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/src/reclamaciones.js"></script>
+</body>
+</html>

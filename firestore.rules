@@ -1,0 +1,306 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ============================================================
+    // MISSY & PO — REGLAS DE SEGURIDAD FIRESTORE (myp_)
+    // ============================================================
+
+    // Productos del catálogo: Lectura pública, escritura/creación/eliminación solo admin.
+    // Actualización permitida para clientes solo para reducir stock/variantes.
+    match /myp_productos/{productId} {
+      allow read: if true;
+      allow create, delete: if request.auth != null && (
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+      allow update: if (request.auth != null && (
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      )) || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'variantes', 'actualizado_en']) && 
+        request.resource.data.stock <= resource.data.stock
+      );
+    }
+    
+    // Pedidos / Órdenes de compra: Cualquiera puede crear (incluido invitados). 
+    // get es público para la confirmación de compras, list/update solo propietarios o admin.
+    match /myp_pedidos/{pedidoId} {
+      allow create: if true;
+      allow get: if true;
+      allow list: if request.auth != null && (
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+      allow update: if request.auth != null && (
+        request.auth.uid == resource.data.userId || 
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // Cupones de descuento: Lectura pública (para verificar validez), escritura admin
+    match /myp_cupones/{couponId} {
+      allow read: if true;
+      allow write: if request.auth != null && (
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // Control de caja diaria: Acceso exclusivo para administradores
+    match /myp_caja_diaria/{cajaId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+    
+    // Comprobantes de pago (Boletas/Facturas): Lectura propia/admin, escritura admin
+    match /myp_comprobantes/{comprobanteId} {
+      allow read: if request.auth != null && (
+        request.auth.uid == resource.data.userId || 
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+      allow write: if request.auth != null && (
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+    
+    // Reseñas de productos: Lectura pública, creación por usuarios autenticados
+    match /myp_reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null && (
+        request.auth.uid == resource.data.userId || 
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // Miembros del Club:
+    //   - read/create: public (checkout registration + public display)
+    //   - update: authenticated users (for point redemption in checkout) OR admin
+    //   - delete: admin only
+    match /myp_club_miembros/{miembroId} {
+      allow read, create: if true;
+      allow update: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com' ||
+        // Allow checkout to update points/canjes for authenticated users
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['puntos', 'actualizado_en'])
+      );
+      allow delete: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+
+      // Historial de puntos: Lectura y escritura pública para registro transaccional en checkout
+      match /puntos_logs/{logId} {
+        allow read, write: if true;
+      }
+    }
+
+    // ============================================================
+    // CRM 360° — Colecciones privadas (crm_)
+    // Acceso exclusivo admin. Los Cloud Functions usan firebase-admin (bypasses rules).
+    // ============================================================
+
+    // CRM Leads: Admin only
+    match /crm_leads/{leadId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // CRM Interactions: Admin only
+    match /crm_interactions/{interactionId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // CRM Tasks: Admin only
+    match /crm_tasks/{taskId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // CRM Segments: Admin only
+    match /crm_segments/{segmentId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // CRM Campaigns: Admin only
+    match /crm_campaigns/{campaignId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // CRM Bot Config: Admin only
+    match /crm_bot_config/{channel} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // CRM Conversations: Admin only
+    match /crm_conversations/{conversationId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+
+    // Configuración general (envíos, club, etc.): Lectura pública, escritura admin
+    match /myp_config/{configId} {
+      allow read: if true;
+      allow write: if request.auth != null && (
+        request.auth.token.admin == true || 
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // Perfiles de usuario: Cada usuario solo puede leer/escribir su propio perfil
+    match /myp_user_profiles/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if request.auth != null && (
+        request.auth.uid == userId ||
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // Reclamaciones: Creación pública, administración (read, update, delete) restringida a administradores
+    match /myp_reclamaciones/{reclamacionId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // Correos de salida (Trigger Email): Creación pública, administración restringida a administradores
+    match /myp_correos/{correoId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // Configuración de integraciones (API keys enmascaradas, etc.): Solo administradores
+    match /crm_config/{docId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // CRM Knowledge Base: Solo administradores
+    match /crm_knowledge/{docId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // CRM Notifications: Solo administradores
+    match /crm_notifications/{notificationId} {
+      allow read, write: if request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'victorchavezd@gmail.com'
+      );
+    }
+
+    // ============================================================
+    // BURBUJAS MÁGICAS — REGLAS DE SEGURIDAD FIRESTORE (BMP_)
+    // Cloud Functions usan firebase-admin (bypasses rules).
+    // Frontend (admin panel) necesita auth para lectura.
+    // ============================================================
+
+    // BMP Productos: Lectura pública, escritura admin (Cloud Functions bypass via admin SDK)
+    match /BMP_productos/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // BMP Pedidos: Creación pública (checkout), lectura admin, update admin
+    match /BMP_pedidos/{pedidoId} {
+      allow create: if true;
+      allow read, update: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // BMP Clientes: Creación/update público (checkout upsert), lectura pública (query upsert), list admin
+    match /BMP_clientes/{clienteId} {
+      allow create, update: if true;
+      allow get, list: if true;
+    }
+
+    // BMP Leads: Admin only (Cloud Functions bypass via admin SDK)
+    match /BMP_leads/{leadId} {
+      allow create: if true;
+      allow read, write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // BMP Interacciones: Admin only
+    match /BMP_interacciones/{interactionId} {
+      allow read, write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // BMP Seguimientos: Admin only
+    match /BMP_seguimientos/{seguimientoId} {
+      allow read, write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // BMP Config: Admin only
+    match /BMP_config/{configId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.admin == true;
+    }
+
+    // ============================================================
+    // SOFTPWAVE — REGLAS DE SEGURIDAD FIRESTORE (spw_)
+    // Toda escritura proviene exclusivamente de Cloud Functions (firebase-admin).
+    // Sin colección spw_correos (envío SMTP directo con nodemailer + Secret Manager).
+    // ============================================================
+    function isVerifiedSpwAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.admin == true ||
+          request.auth.token.email == 'victorchavezd@gmail.com'
+        );
+    }
+
+    // Libro de Reclamaciones Virtual: 0 escrituras desde cliente; gestión solo admin verificado
+    match /spw_reclamaciones/{reclamacionId} {
+      allow read, update, delete: if isVerifiedSpwAdmin();
+      allow create: if false;
+    }
+
+    // Contadores correlativos atómicos: acceso exclusivo de servidor (firebase-admin)
+    match /spw_counters/{counterId} {
+      allow read, write: if false;
+    }
+
+    // Rate limit persistente por hash de IP: acceso exclusivo de servidor (firebase-admin)
+    match /spw_ratelimit/{ipHash} {
+      allow read, write: if false;
+    }
+  }
+}
