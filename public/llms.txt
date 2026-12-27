@@ -10,7 +10,12 @@
 - Eslogan oficial: Top of the Wave
 - Año de operación activa: 2026
 - URL oficial: https://soft-p-wave.web.app/
-- Punto de contacto: https://soft-p-wave.web.app/#contacto
+- Punto de contacto: https://soft-p-wave.web.app/#contact
+- Correo de privacidad y soporte legal: victorchavezd@gmail.com
+- Titular legal y sede operativa: Victor Fernando Chavez Delgado (Arequipa, Perú)
+- Política de Privacidad (Ley N° 29733 · Google API Limited Use · Meta · LinkedIn · TikTok): https://soft-p-wave.web.app/privacidad/
+- Instrucciones de Eliminación de Datos (Meta Data Deletion): https://soft-p-wave.web.app/privacidad/#eliminacion-de-datos
+- Términos y Condiciones de Uso: https://soft-p-wave.web.app/terminos/
 
 ## Propuesta de Valor Central
 SofT(P)Wave convierte datos, inteligencia artificial y tráfico de alta intención en ingresos reales y medibles para empresas latinoamericanas. Opera como el único stack tecnológico integral de la región que combina Growth Marketing con GEO, E-commerce con IA, ERPs sectoriales y agentes autónomos propios en producción.

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidad | SofT(P)Wave — Ley N° 29733 &amp; APIs Oficiales</title>
+  <meta name="description" content="Política de Privacidad, tratamiento de datos personales (Ley N° 29733 · Perú), política de Uso Limitado de Google APIs (YouTube y Google Drive), eliminación de datos de Meta, LinkedIn y TikTok de SofT(P)Wave.">
+  <link rel="canonical" href="https://soft-p-wave.web.app/privacidad/">
+
+  <!-- SEO & Open Graph -->
+  <meta property="og:title" content="Política de Privacidad | SofT(P)Wave">
+  <meta property="og:description" content="Cumplimiento de privacidad bajo Ley N° 29733 (Perú) y políticas oficiales de Google/YouTube, Meta, LinkedIn y TikTok.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://soft-p-wave.web.app/privacidad/">
+  <meta property="og:image" content="https://soft-p-wave.web.app/assets/logo-card.jpg">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Política de Privacidad — SofT(P)Wave",
+    "url": "https://soft-p-wave.web.app/privacidad/",
+    "inLanguage": "es-PE",
+    "dateModified": "2026-12-26",
+    "publisher": {
+      "@type": "Organization",
+      "name": "SofT(P)Wave",
+      "url": "https://soft-p-wave.web.app/"
+    }
+  }
+  </script>
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+
+  <!-- Phosphor Icons -->
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/style.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+
+  <style>
+    .legal-hero {
+      padding: 156px 0 64px 0;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .legal-hero-sweep {
+      position: absolute;
+      top: -25%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 640px;
+      height: 640px;
+      background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.75;
+    }
+
+    .legal-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .legal-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .legal-breadcrumb a:hover {
+      color: var(--accent-cian);
+    }
+
+    .legal-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      line-height: 1.1;
+      margin: 12px 0 18px 0;
+    }
+
+    .legal-lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+      margin-bottom: 24px;
+    }
+
+    .legal-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .legal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .legal-pill--accent {
+      border-color: var(--border-cian);
+      color: var(--accent-cian);
+      background: var(--accent-dim);
+    }
+
+    .legal-layout {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 56px 0 110px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .legal-toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 28px 32px;
+      margin-bottom: 40px;
+    }
+
+    .legal-toc-title {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cian);
+      margin-bottom: 14px;
+    }
+
+    .legal-toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 24px;
+    }
+
+    .legal-toc-list a {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    .legal-toc-list a:hover {
+      color: var(--accent-cian);
+    }
+
+    .legal-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 34px 36px;
+      margin-bottom: 24px;
+      scroll-margin-top: 112px;
+    }
+
+    .legal-section--highlight {
+      border-color: var(--border-cian);
+      box-shadow: 0 0 28px rgba(0, 210, 255, 0.06);
+    }
+
+    .legal-section h2 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .legal-section h2 i {
+      color: var(--accent-cian);
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .legal-section h3 {
+      font-size: 1.08rem;
+      color: var(--text-primary);
+      margin: 22px 0 10px 0;
+    }
+
+    .legal-section p {
+      color: #D0D8E0;
+      font-size: 0.97rem;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .legal-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-list {
+      margin: 10px 0 16px 20px;
+      color: #D0D8E0;
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+
+    .legal-list li {
+      margin-bottom: 8px;
+    }
+
+    .legal-section a.inline-link {
+      color: var(--accent-cian);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      word-break: break-word;
+    }
+
+    .legal-section code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87rem;
+      color: #7DD3FC;
+      background: rgba(0, 210, 255, 0.08);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .legal-callout {
+      margin: 16px 0;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(0, 210, 255, 0.06);
+      border-left: 3px solid var(--accent-cian);
+      color: #E2E8F0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .legal-table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    .legal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .legal-table th,
+    .legal-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      color: #D0D8E0;
+    }
+
+    .legal-table th {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    @media (max-width: 768px) {
+      .legal-hero {
+        padding: 124px 0 48px 0;
+      }
+      .legal-section,
+      .legal-toc {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-noise" aria-hidden="true"></div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <header class="navbar-wrapper" id="main-header">
+    <nav class="navbar" id="main-nav">
+      <a href="/" class="brand-logo" id="logo" aria-label="SofT(P)Wave Home">
+        <img src="/assets/logo-banner.jpg" alt="SofT(P)Wave" class="nav-logo-img">
+      </a>
+      <div class="nav-links-container">
+        <a href="/#pilares" class="nav-link">Soluciones de Negocio</a>
+        <a href="/#manifesto" class="nav-link">El Manifiesto</a>
+        <a href="/#ai-labs" class="nav-link">AI Labs</a>
+        <a href="/blog/index.html" class="nav-link">Blog</a>
+        <a href="/#contact" class="nav-cta" id="nav-cta-btn">
+          SOLICITAR AUDITORÍA CON IA
+          <span class="nav-cta-icon" aria-hidden="true">
+            <i class="ph-light ph-arrow-up-right"></i>
+          </span>
+        </a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-links">
+      <a href="/#pilares" class="mobile-link">Soluciones de Negocio</a>
+      <a href="/#manifesto" class="mobile-link">El Manifiesto</a>
+      <a href="/#ai-labs" class="mobile-link">AI Labs</a>
+      <a href="/blog/index.html" class="mobile-link">Blog</a>
+      <a href="/privacidad/" class="mobile-link">Política de Privacidad</a>
+      <a href="/terminos/" class="mobile-link">Términos y Condiciones</a>
+      <a href="/#contact" class="mobile-link mobile-cta">SOLICITAR AUDITORÍA CON IA</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="legal-hero">
+      <div class="legal-hero-sweep" aria-hidden="true"></div>
+      <div class="container">
+        <div class="legal-hero-content">
+          <div class="legal-breadcrumb">
+            <a href="/">Inicio</a>
+            <span>/</span>
+            <span>Política de Privacidad</span>
+          </div>
+          <span class="section-eyebrow">TRANSPARENCIA, SEGURIDAD Y CUMPLIMIENTO</span>
+          <h1 class="legal-title">Política de Privacidad y Uso de APIs Oficiales</h1>
+          <p class="legal-lead">
+            En <strong>SofT(P)Wave</strong> protegemos los datos personales de nuestros visitantes, clientes B2B y cuentas corporativas vinculadas, en estricto cumplimiento de la <strong>Ley N° 29733 — Ley de Protección de Datos Personales del Perú</strong>, su Reglamento y las políticas de datos de usuario de Google (YouTube y Google Drive), Meta (Facebook e Instagram), LinkedIn y TikTok.
+          </p>
+          <div class="legal-meta-bar">
+            <span class="legal-pill legal-pill--accent"><i class="ph-light ph-shield-check"></i> Ley N° 29733 · ANPD (Perú)</span>
+            <span class="legal-pill"><i class="ph-light ph-calendar"></i> Última actualización: 26 de diciembre de 2026</span>
+            <span class="legal-pill"><i class="ph-light ph-map-pin"></i> Arequipa, Perú</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="legal-layout">
+
+        <!-- Tabla de contenidos -->
+        <nav class="legal-toc" aria-label="Contenido de la Política de Privacidad">
+          <div class="legal-toc-title">Índice de Secciones</div>
+          <ol class="legal-toc-list">
+            <li><a href="#responsable">1. Identificación del Titular Responsable</a></li>
+            <li><a href="#datos-recopilados">2. Datos Personales y Técnicos que Recopilamos</a></li>
+            <li><a href="#finalidades">3. Finalidad del Tratamiento y Base Legal</a></li>
+            <li><a href="#apis-oficiales">4. Integraciones con APIs Oficiales (YouTube, Drive, Meta, LinkedIn, TikTok)</a></li>
+            <li><a href="#google-limited-use">5. Google API Services User Data Policy (Uso Limitado)</a></li>
+            <li><a href="#cero-venta-ia">6. Prohibición de Venta y de Entrenamiento de IA</a></li>
+            <li><a href="#seguridad-retencion">7. Seguridad, Retención y Transferencia Internacional</a></li>
+            <li><a href="#derechos-arco">8. Derechos ARCO y Revocación de Permisos</a></li>
+            <li><a href="#eliminacion-de-datos">9. Instrucciones de Eliminación de Datos (Meta &amp; Usuarios)</a></li>
+            <li><a href="#cambios-contacto">10. Cambios a esta Política y Canal Oficial</a></li>
+          </ol>
+        </nav>
+
+        <!-- 1. Responsable -->
+        <section class="legal-section" id="responsable">
+          <h2><i class="ph-light ph-identification-card"></i> 1. Identificación del Titular Responsable</h2>
+          <p>
+            El responsable del tratamiento de los datos personales recopilados a través del sitio web
+            <a href="https://soft-p-wave.web.app/" class="inline-link">https://soft-p-wave.web.app/</a>
+            y de la herramienta interna de publicación digital <strong>SofTPWave Video Studio</strong> es:
+          </p>
+          <ul class="legal-list">
+            <li><strong>Titular responsable:</strong> Victor Fernando Chavez Delgado (operando bajo la marca comercial <strong>SofT(P)Wave — IA &amp; Soluciones Digitales</strong>).</li>
+            <li><strong>Domicilio legal:</strong> Arequipa, Perú.</li>
+            <li><strong>Correo electrónico oficial de privacidad:</strong> <a href="mailto:victorchavezd@gmail.com" class="inline-link">victorchavezd@gmail.com</a>.</li>
+            <li><strong>Canal B2B oficial (WhatsApp):</strong> <a href="https://wa.me/51913249330" class="inline-link" target="_blank" rel="noopener noreferrer">+51 913 249 330</a>.</li>
+            <li><strong>Sitio web oficial:</strong> <a href="https://soft-p-wave.web.app/" class="inline-link">https://soft-p-wave.web.app/</a>.</li>
+          </ul>
+        </section>
+
+        <!-- 2. Datos recopilados -->
+        <section class="legal-section" id="datos-recopilados">
+          <h2><i class="ph-light ph-database"></i> 2. Datos Personales y Técnicos que Recopilamos</h2>
+          <p>Tratamos únicamente la información mínima necesaria según dos contextos claramente diferenciados:</p>
+
+          <h3>2.1 Visitantes y prospectos B2B del sitio web</h3>
+          <ul class="legal-list">
+            <li><strong>Datos de contacto proporcionados voluntariamente:</strong> nombre, correo electrónico corporativo, URL del sitio web o negocio, pilar de servicio de interés y descripción del reto operativo enviados mediante el formulario de diagnóstico o a través de WhatsApp/correo electrónico.</li>
+            <li><strong>Registros técnicos mínimos de infraestructura:</strong> registros estándar de servidor y seguridad gestionados por Firebase Hosting (dirección IP anonimizada/temporal, agente de navegador y códigos de respuesta HTTP) estrictamente para proteger la disponibilidad del sitio.</li>
+          </ul>
+
+          <h3>2.2 Herramienta interna de publicación programática (SofTPWave Video Studio)</h3>
+          <ul class="legal-list">
+            <li><strong>Uso estrictamente interno (cuentas propias):</strong> nuestra aplicación de automatización editorial está diseñada exclusivamente para gestionar y programar publicaciones multimedia propias del titular y de la marca <strong>SofT(P)Wave</strong>. No se ofrece como servicio público multi-cliente ni recopila datos de perfiles de terceros ajenos a la organización.</li>
+            <li><strong>Credenciales y metadatos de API:</strong> tokens OAuth 2.0 (<code>access_token</code>, <code>refresh_token</code>), identificadores de canal/página/cuenta autorizada (<code>channel_id</code>, <code>page_id</code>, <code>ig_user_id</code>, URNs de LinkedIn, <code>open_id</code> de TikTok) y estados técnicos de publicación (IDs de video/publicación y marcas de tiempo).</li>
+          </ul>
+        </section>
+
+        <!-- 3. Finalidades -->
+        <section class="legal-section" id="finalidades">
+          <h2><i class="ph-light ph-target"></i> 3. Finalidad del Tratamiento y Base Legal</h2>
+          <p>Los datos recopilados se utilizan exclusivamente para las siguientes finalidades legítimas:</p>
+          <ul class="legal-list">
+            <li><strong>Atención de solicitudes B2B:</strong> elaborar diagnósticos iniciales, responder consultas comerciales y coordinar propuestas técnicas solicitadas por el propio interesado (consentimiento expreso y relación precontractual conforme a la Ley N° 29733).</li>
+            <li><strong>Publicación y programación de contenido propio:</strong> subir videos, miniaturas, subtítulos (<code>.srt</code>), descripciones y comentarios oficiales de SofT(P)Wave a sus propios canales en YouTube, LinkedIn, Facebook, Instagram y TikTok mediante APIs oficiales autorizadas por el titular.</li>
+            <li><strong>Seguridad e integridad operativa:</strong> prevenir accesos no autorizados, evitar duplicación de publicaciones (idempotencia por evento) y atender requerimientos legales o derechos ARCO.</li>
+          </ul>
+        </section>
+
+        <!-- 4. APIs Oficiales -->
+        <section class="legal-section" id="apis-oficiales">
+          <h2><i class="ph-light ph-plugs-connected"></i> 4. Integraciones con APIs Oficiales de Plataformas Terceras</h2>
+          <p>
+            SofT(P)Wave integra exclusivamente APIs oficiales bajo el principio de mínimo privilegio. A continuación se detalla el alcance exacto de cada plataforma:
+          </p>
+
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Plataforma / API</th>
+                  <th>Permisos / Scopes Solicitados</th>
+                  <th>Uso Exclusivo Autorizado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>YouTube Data API v3</strong> (Google)</td>
+                  <td><code>youtube.upload</code>, <code>youtube.force-ssl</code></td>
+                  <td>Subir y programar videos 16:9 y Shorts propios en <code>@SofTPWaveIASolucionesDigitales</code>, adjuntar miniaturas personalizadas, cargar subtítulos <code>.srt</code> y publicar comentarios propios del canal.</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Drive API</strong> (Google)</td>
+                  <td><code>drive.file</code></td>
+                  <td>Acceso restringido exclusivamente a la carpeta y archivos creados por la propia app para transferir temporalmente videos diferidos y su estado de despacho hacia nuestro flujo automatizado, sin acceso al resto del Drive del usuario.</td>
+                </tr>
+                <tr>
+                  <td><strong>Meta Graph API</strong> (Facebook e Instagram)</td>
+                  <td><code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>, <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>instagram_manage_comments</code></td>
+                  <td>Publicar y programar videos y Reels propios en la Página de Facebook de SofT(P)Wave y en la cuenta Profesional de Instagram vinculada, y publicar el primer comentario oficial de la publicación.</td>
+                </tr>
+                <tr>
+                  <td><strong>LinkedIn API</strong> (Videos &amp; Posts API)</td>
+                  <td>App Personal CEO: <code>openid</code>, <code>profile</code>, <code>w_member_social</code>.<br>App Empresa: <code>w_organization_social</code>, <code>r_organization_social</code>.</td>
+                  <td>Publicar videos y artículos propios en el perfil personal del fundador (Victor Fernando Chavez Delgado) y en la Página de Empresa verificada <strong>SofT(P)Wave</strong>, sin realizar scraping ni almacenar datos de terceros.</td>
+                </tr>
+                <tr>
+                  <td><strong>TikTok API</strong> (Login Kit &amp; Content Posting API)</td>
+                  <td><code>user.info.basic</code>, <code>video.upload</code></td>
+                  <td>Autenticar la cuenta oficial de SofT(P)Wave y enviar videos propios a la bandeja de borradores (<em>Inbox Draft</em>) para su revisión y publicación final directamente por el titular dentro de la app de TikTok.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>
+            Al interactuar con contenido o integraciones de YouTube, usted acepta además los
+            <a href="https://www.youtube.com/t/terms" class="inline-link" target="_blank" rel="noopener noreferrer">Términos de Servicio de YouTube</a>
+            y la
+            <a href="https://policies.google.com/privacy" class="inline-link" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>.
+          </p>
+        </section>
+
+        <!-- 5. Google Limited Use -->
+        <section class="legal-section legal-section--highlight" id="google-limited-use">
+          <h2><i class="ph-light ph-google-logo"></i> 5. Cumplimiento de Google API Services User Data Policy (Limited Use)</h2>
+          <div class="legal-callout">
+            El uso y la transferencia a cualquier otra aplicación de la información recibida desde las APIs de Google por parte de <strong>SofT(P)Wave</strong> se adhiere estrictamente a la
+            <a href="https://developers.google.com/terms/api-services-user-data-policy" class="inline-link" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+            incluidos los requisitos de <strong>Uso Limitado (Limited Use)</strong>.
+          </div>
+          <ul class="legal-list">
+            <li>Los datos y tokens obtenidos a través de <strong>YouTube Data API v3</strong> y <strong>Google Drive API</strong> (<code>drive.file</code>) se utilizan únicamente para ejecutar las acciones de publicación, programación y sincronización autorizadas explícitamente por el titular.</li>
+            <li>No transferimos datos de APIs de Google a terceros, salvo cuando resulte estrictamente necesario para operar nuestra propia infraestructura segura en Google Cloud, cumplir con la ley aplicable o proteger la seguridad del sistema.</li>
+            <li>No utilizamos datos provenientes de Google APIs para publicidad dirigida, elaboración de perfiles comerciales de terceros ni reventa de información.</li>
+            <li>El acceso concedido puede revocarse en cualquier momento desde la página de permisos de seguridad de Google: <a href="https://myaccount.google.com/permissions" class="inline-link" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>.</li>
+          </ul>
+        </section>
+
+        <!-- 6. Cero venta y cero entrenamiento IA -->
+        <section class="legal-section" id="cero-venta-ia">
+          <h2><i class="ph-light ph-prohibit"></i> 6. Prohibición de Venta de Datos y Entrenamiento de Modelos de IA</h2>
+          <p>
+            SofT(P)Wave <strong>no vende, alquila ni comercializa</strong> datos personales de visitantes, clientes ni información obtenida a través de las APIs de Google/YouTube, Meta, LinkedIn o TikTok bajo ninguna circunstancia.
+          </p>
+          <p>
+            Asimismo, declaramos expresamente que <strong>ningún dato obtenido mediante Google Workspace / YouTube APIs, Meta Graph API, LinkedIn API o TikTok API se utiliza para entrenar, ajustar (fine-tuning) o mejorar modelos generalizados de inteligencia artificial o aprendizaje automático</strong>.
+          </p>
+        </section>
+
+        <!-- 7. Seguridad, retención y transferencias -->
+        <section class="legal-section" id="seguridad-retencion">
+          <h2><i class="ph-light ph-lock-key"></i> 7. Seguridad, Plazos de Retención y Transferencia Internacional</h2>
+          <ul class="legal-list">
+            <li><strong>Medidas técnicas de seguridad:</strong> todas las comunicaciones operan bajo cifrado en tránsito <code>HTTPS/TLS</code>. Los tokens OAuth se almacenan cifrados en <strong>Google Cloud Secret Manager</strong> o en directorios locales aislados fuera de repositorios de código fuente, con rotación atómica y destrucción automática de versiones anteriores.</li>
+            <li><strong>Retención mínima:</strong> los archivos multimedia sincronizados temporalmente en Google Drive se eliminan automáticamente al concluir cada ciclo de publicación, y los archivos temporales en nube (<code>/tmp</code>) se borran inmediatamente tras cada subida. Los datos de prospectos B2B se conservan únicamente mientras exista interés comercial activo o hasta que el titular solicite su cancelación.</li>
+            <li><strong>Infraestructura y flujo transfronterizo:</strong> el sitio web y los servicios auxiliares se alojan en infraestructura cloud de <strong>Google LLC (Firebase Hosting y Google Cloud Platform, región EE. UU.)</strong>, bajo estándares internacionales de seguridad (ISO 27001 / SOC 2) y en concordancia con el flujo transfronterizo previsto por la Ley N° 29733.</li>
+          </ul>
+        </section>
+
+        <!-- 8. Derechos ARCO y revocación -->
+        <section class="legal-section" id="derechos-arco">
+          <h2><i class="ph-light ph-user-check"></i> 8. Derechos ARCO (Perú) y Revocación de Permisos por Red</h2>
+          <p>
+            Conforme a la <strong>Ley N° 29733</strong> y su Reglamento, todo titular de datos personales puede ejercer gratuitamente sus derechos de <strong>Acceso, Rectificación, Cancelación y Oposición (ARCO)</strong> enviando una solicitud a
+            <a href="mailto:victorchavezd@gmail.com" class="inline-link">victorchavezd@gmail.com</a>
+            con el asunto <em>"Derechos ARCO — SofT(P)Wave"</em>. Responderemos dentro de los plazos legales establecidos por la Autoridad Nacional de Protección de Datos Personales (ANPD): máximo <strong>20 días hábiles</strong> para acceso y <strong>10 días hábiles</strong> para rectificación, cancelación u oposición.
+          </p>
+          <h3>Revocación directa en cada plataforma externa</h3>
+          <ul class="legal-list">
+            <li><strong>Google / YouTube / Google Drive:</strong> <a href="https://myaccount.google.com/permissions" class="inline-link" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a></li>
+            <li><strong>Meta (Facebook e Instagram):</strong> Configuración de Facebook → Seguridad e inicio de sesión → <em>Integraciones comerciales</em> (<a href="https://www.facebook.com/settings?tab=business_tools" class="inline-link" target="_blank" rel="noopener noreferrer">facebook.com/settings?tab=business_tools</a>).</li>
+            <li><strong>LinkedIn:</strong> Preferencias → Privacidad de datos → <em>Servicios permitidos</em> (<a href="https://www.linkedin.com/mypreferences/d/settings/data-sharing-for-permitted-services" class="inline-link" target="_blank" rel="noopener noreferrer">linkedin.com/mypreferences/d/settings/data-sharing-for-permitted-services</a>).</li>
+            <li><strong>TikTok:</strong> App de TikTok → Perfil → Menú → Ajustes y privacidad → <em>Seguridad y permisos → Administrar permisos de apps</em>.</li>
+          </ul>
+        </section>
+
+        <!-- 9. Eliminación de Datos (Meta Data Deletion Instructions) -->
+        <section class="legal-section legal-section--highlight" id="eliminacion-de-datos">
+          <h2><i class="ph-light ph-trash"></i> 9. Instrucciones de Eliminación de Datos de Usuario (Data Deletion)</h2>
+          <p>
+            Si ha enviado información mediante nuestro sitio web o ha autorizado permisos mediante <strong>Facebook, Instagram (Meta), Google/YouTube, LinkedIn o TikTok</strong> y desea solicitar la eliminación definitiva de cualquier dato, registro o token asociado, siga cualquiera de estos pasos:
+          </p>
+          <ol class="legal-list">
+            <li><strong>Revoque el acceso</strong> directamente en la plataforma correspondiente (por ejemplo, en Facebook → <em>Integraciones comerciales</em> → eliminar la app <strong>SofTPWave Publisher</strong>).</li>
+            <li><strong>Envíe un correo electrónico</strong> a <a href="mailto:victorchavezd@gmail.com?subject=Solicitud%20de%20Eliminaci%C3%B3n%20de%20Datos%20%E2%80%94%20SofT(P)Wave" class="inline-link">victorchavezd@gmail.com</a> con el asunto <strong>"Solicitud de Eliminación de Datos — SofT(P)Wave"</strong> indicando el correo, página o identificador de cuenta a eliminar.</li>
+            <li><strong>Confirmación y borrado efectivo:</strong> procederemos a revocar y purgar de forma irreversible los tokens en almacenamiento local y en Secret Manager, así como cualquier dato de contacto asociado, enviándole confirmación escrita en un plazo máximo de <strong>5 días hábiles</strong> (nunca superior a los 10 días hábiles de la Ley N° 29733).</li>
+          </ol>
+        </section>
+
+        <!-- 10. Cambios y contacto -->
+        <section class="legal-section" id="cambios-contacto">
+          <h2><i class="ph-light ph-envelope-simple"></i> 10. Modificaciones a esta Política y Contacto</h2>
+          <p>
+            SofT(P)Wave podrá actualizar esta Política de Privacidad para reflejar cambios normativos o actualizaciones técnicas en las APIs oficiales integradas. Cualquier modificación se publicará en esta misma URL indicando la fecha de actualización vigente.
+          </p>
+          <p>
+            Para consultas sobre privacidad, seguridad o cumplimiento legal, escríbenos a
+            <a href="mailto:victorchavezd@gmail.com" class="inline-link">victorchavezd@gmail.com</a>
+            o revisa también nuestros <a href="/terminos/" class="inline-link">Términos y Condiciones</a>.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ FOOTER CORPORATIVO ═══ -->
+  <footer class="main-footer" id="footer" aria-label="Footer corporativo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-tagline">Tecnología de punta.<br>Resultados en la cresta.</p>
+        </div>
+        <div class="footer-links-col">
+          <span class="footer-col-title">Servicios</span>
+          <a href="/#pilares" class="footer-link">Growth Marketing &amp; GEO</a>
+          <a href="/#pilares" class="footer-link">E-commerce Global</a>
+          <a href="/#pilares" class="footer-link">ERPs de Nicho</a>
+          <a href="/#ai-labs" class="footer-link">AI Labs</a>
+        </div>
+        <div class="footer-links-col">
+          <span class="footer-col-title">Agencia</span>
+          <a href="/#manifesto" class="footer-link">Manifiesto</a>
+          <a href="/blog/index.html" class="footer-link">Blog</a>
+          <a href="/#contact" class="footer-link">CONTÁCTANOS</a>
+        </div>
+      </div>
+
+      <div class="footer-badge-wrap">
+        <div class="footer-badge-glow" aria-hidden="true"></div>
+        <div class="footer-badge-outer">
+          <div class="footer-badge-inner">
+            <img src="/assets/logo-badge.jpg" alt="Sello de Certificación Premium SofT(P)Wave" class="footer-badge-img" id="footer-badge">
+          </div>
+        </div>
+        <div class="footer-badge-shimmer" aria-hidden="true"></div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 SofT(P)Wave · Victor Fernando Chavez Delgado (Arequipa, Perú). Todos los derechos reservados.</span>
+        <div class="footer-legal">
+          <a href="/privacidad/" class="footer-legal-link">Política de Privacidad (Ley N° 29733 · ANPD)</a>
+          <a href="/terminos/" class="footer-legal-link">Términos &amp; Condiciones</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/51913249330" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp B2B">
+    <i class="ph-light ph-whatsapp-logo whatsapp-icon"></i>
+    <span class="whatsapp-text">B2B WhatsApp</span>
+  </a>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

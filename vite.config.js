@@ -7,6 +7,8 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         blog: resolve(__dirname, 'blog/index.html'),
+        privacidad: resolve(__dirname, 'privacidad/index.html'),
+        terminos: resolve(__dirname, 'terminos/index.html'),
         'wave-stack-geo-latam-2026': resolve(__dirname, 'blog/posts/wave-stack-geo-latam-2026.html'),
         'retorno-inversion-ia-medible': resolve(__dirname, 'blog/posts/retorno-inversion-ia-medible.html'),
         'por-que-fallan-erps-genericos': resolve(__dirname, 'blog/posts/por-que-fallan-erps-genericos.html'),
